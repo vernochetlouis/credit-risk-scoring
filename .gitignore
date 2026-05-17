@@ -1,0 +1,87 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ---------- Virtual environments ----------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---------- Notebook artefacts ----------
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# ---------- IDEs ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Data (NEVER commit raw or processed) ----------
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/DATA_README.md
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Synthetic sample is fine to keep small, but ignore large parquet files
+data/processed/*.parquet
+data/processed/*.csv
+
+# ---------- Models (binary artefacts) ----------
+models/*
+!models/.gitkeep
+
+# ---------- Reports artefacts (figures generated, PDF generated) ----------
+reports/figures/*
+!reports/figures/.gitkeep
+reports/*.pdf
+reports/*.html
+
+# ---------- Logs & cache ----------
+*.log
+logs/
+.cache/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ---------- Secrets ----------
+.env
+.env.local
+*.pem
+*.key
+kaggle.json
+credentials.json
+secrets.yaml
