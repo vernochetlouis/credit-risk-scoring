@@ -59,12 +59,6 @@ python -m credit_risk_scoring.explain               # SHAP
 python -m credit_risk_scoring.reporting             # figures + PDF
 ```
 
-Or use the existing `Makefile`:
-
-```bash
-make all
-```
-
 ## 5. Where things live
 
 | Path | Content |

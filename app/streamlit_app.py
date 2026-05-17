@@ -59,7 +59,7 @@ try:
 except FileNotFoundError:
     st.error(
         "No trained model found in `models/`. "
-        "Run `python -m credit_risk_scoring.train` first (or `make pipeline`)."
+        "Run `python -m credit_risk_scoring.train` first."
     )
     st.stop()
 

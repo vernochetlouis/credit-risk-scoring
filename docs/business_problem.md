@@ -86,9 +86,9 @@ weaker by design — this is expected.
 
 | Stakeholder | Deliverable |
 |---|---|
-| Credit risk committee | Executive summary, model card, calibration plots |
+| Credit risk committee | Calibration plots, metrics summary |
 | Underwriters | Streamlit prototype, local SHAP explanations |
-| Data engineering | Reproducible pipeline (`make pipeline`) |
+| Data engineering | Reproducible pipeline (`python -m credit_risk_scoring.train`) |
 | Compliance / audit | `limitations.md`, `modeling_choices.md`, leakage checks |
 
 ## 8. Assumptions

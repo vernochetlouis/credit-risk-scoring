@@ -87,12 +87,9 @@ notebooks used to produce all artefacts:
 
 ## 7. Key outputs
 
-- `reports/executive_summary.md` — non-technical summary
-- `reports/model_card.md` — full model card
 - `reports/metrics_summary.csv` / `.json` — comparative metrics
 - `reports/feature_importance.csv` — top drivers
 - `reports/figures/` — ROC, PR, calibration, SHAP, lift curves
-- `reports/risk_scoring_report.pdf` — printable risk report
 - `models/` — pickled estimators (ignored by Git)
 - `outputs/` — generated tables / exports
 

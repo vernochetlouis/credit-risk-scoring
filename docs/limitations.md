@@ -54,8 +54,8 @@ mistakes the deliverable for a deployable production system.
 
 ## 4. What would change my conclusions
 
-If any of the following are not true, the conclusions in `model_card.md`
-and `executive_summary.md` need to be revisited:
+If any of the following are not true, the conclusions of this project
+need to be revisited:
 
 1. The cost matrix reflects the institution's real economics.
 2. The validation set is a fair sample of upcoming applicants.
