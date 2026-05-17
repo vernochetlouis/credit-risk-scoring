@@ -1,19 +1,4 @@
-"""Generate evaluation figures and the executive PDF report.
-
-Figures produced (saved to ``reports/figures``):
-
-    * ROC curves (validation and test) for every model.
-    * Precision-Recall curves.
-    * Calibration curves for the champion model (before / after calibration).
-    * Score distribution by realised TARGET.
-    * Confusion matrix at the default decision threshold.
-    * Lift / gains chart.
-    * Default rate by score decile.
-    * Feature importance bar chart.
-
-PDF report: a compact A4 file aggregating the key metrics and figures, written
-to ``reports/risk_scoring_report.pdf``.
-"""
+"""Generate evaluation figures and the PDF report."""
 
 from __future__ import annotations
 
@@ -235,23 +220,22 @@ def build_pdf_report(out_path: Path | None = None) -> Path:
 
     pdf = FPDF(orientation="P", unit="mm", format="A4")
     pdf.set_auto_page_break(auto=True, margin=15)
-    pdf.set_title("Explainable Credit Risk Scoring Engine — Executive report")
+    pdf.set_title("Credit risk scoring report")
 
     # ----- Cover page -----
     pdf.add_page()
     pdf.set_font("Helvetica", "B", 18)
-    pdf.cell(0, 12, "Explainable Credit Risk Scoring Engine", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(0, 12, "Credit risk scoring", new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "", 12)
-    pdf.cell(0, 8, "Executive report", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(0, 8, "Report", new_x="LMARGIN", new_y="NEXT")
     pdf.cell(0, 8, f"Generated on {date.today().isoformat()}", new_x="LMARGIN", new_y="NEXT")
     pdf.ln(4)
     pdf.set_font("Helvetica", "", 11)
     pdf.multi_cell(
         0,
         6,
-        "This report summarises the performance, calibration and decision economics of the "
-        "credit risk scoring engine trained on Home Credit Default Risk data. Use it together with "
-        "the model card and the executive summary in the reports/ folder.",
+        "Performance, calibration and decision economics of the credit risk "
+        "scoring pipeline trained on Home Credit Default Risk data.",
     )
 
     # ----- Key metrics -----

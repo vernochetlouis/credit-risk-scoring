@@ -1,4 +1,4 @@
-"""Centralised configuration for the Credit Risk Scoring Engine.
+"""Centralised configuration for the credit risk scoring pipeline.
 
 All paths and tuneable parameters are defined here. Environment variables
 prefixed with ``CREDIT_RISK_`` override the defaults so that nothing is

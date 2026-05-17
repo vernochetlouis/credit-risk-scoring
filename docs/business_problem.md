@@ -1,4 +1,4 @@
-# Business problem — Explainable Credit Risk Scoring Engine
+# Business problem — credit risk scoring
 
 ## 1. Context
 
@@ -67,8 +67,8 @@ The PD must be:
 | Ranking | KS | ≥ 0.30 on test |
 | Probabilistic | Brier score | ≤ 0.07 on test |
 | Probabilistic | Calibration deviation (top decile vs bottom) | within ±10 % of identity |
-| Business | Expected profit per loan vs no-model baseline | strictly positive |
-| Explainability | % of decisions for which 5 top SHAP drivers are computed | 100 % |
+| Business | Expected profit per loan vs no-model baseline | positive on the back-test |
+| Explainability | 5 top SHAP drivers available for every individual score | yes |
 
 Targets are tuning objectives, not hard cut-offs. On the synthetic dataset
 shipped with the repository, ROC-AUC will be lower because the signal is

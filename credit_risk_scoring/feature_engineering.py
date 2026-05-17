@@ -1,4 +1,4 @@
-"""Feature engineering for the Credit Risk Scoring Engine.
+"""Feature engineering for the credit risk scoring pipeline.
 
 This module turns the Home Credit relational tables into a flat per-client
 modeling table. Every aggregate is computed *only on data available before the

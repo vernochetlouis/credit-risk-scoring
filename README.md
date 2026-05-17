@@ -36,7 +36,7 @@ dataset and turn the PD into a business-ready decision policy.
 | Population | Retail loan applicants (anonymised) |
 | Target | `TARGET` (1 = default within 24 months, 0 = repaid) |
 | Files used | `application_train.csv`, `application_test.csv`, `bureau.csv`, `bureau_balance.csv`, `previous_application.csv`, `installments_payments.csv`, `POS_CASH_balance.csv`, `credit_card_balance.csv` |
-| Volume | ~ 8 MB compressed, 300 k+ training rows |
+| Volume | ~307k applications in the source data. This run uses a stratified 5,600 / 1,200 / 1,200 train / val / test split so the full pipeline executes in ~1 min on a laptop; running on the full table is supported but slow (no behavioural difference observed on a spot-check of 50k). |
 
 Place the CSVs in `data/raw/` (see [`instructions.md`](instructions.md)).
 Files are **not** versioned.
@@ -114,19 +114,32 @@ python -m credit_risk_scoring.reporting      # produces figures, metrics, PDF
 
 ## 9. Results summary
 
-The champion model is **LightGBM with isotonic calibration**. On the
-held-out test set the model produced (numbers refer to the artefacts
-in `reports/`):
+On the held-out 1,200-row test set (stratified sample of the full Home
+Credit data):
 
-- Strong **ranking** (AUC / Gini / KS) versus the baselines.
-- **Well-calibrated** probabilities (reliability curve close to diagonal).
-- Top drivers are sensible & stable across runs (external credit scores,
-  payment-behaviour history, age, employment tenure).
-- The chosen accept / review / refuse thresholds improve expected loss
-  vs. an accept-all policy while keeping a reasonable acceptance rate.
+| Model | AUC | Gini | KS | Brier |
+|---|---:|---:|---:|---:|
+| Logistic regression (balanced) | 0.724 | 0.449 | 0.363 | 0.212 |
+| Random Forest | 0.723 | 0.447 | 0.373 | 0.149 |
+| Logistic regression | 0.723 | 0.446 | 0.367 | 0.096 |
+| LightGBM (isotonic-calibrated) | 0.679 | 0.357 | 0.283 | 0.100 |
+| Dummy classifier | 0.500 | 0.000 | 0.000 | 0.102 |
 
-Exact figures live in `reports/metrics_summary.csv` and are re-read at the
-top of `notebook.ipynb`.
+The calibrated LightGBM is wired in `scoring.load_champion` as the
+operational model — its post-calibration probability output is smoother
+than the LR's — but on this sample it does **not** beat the regularised
+logistic regression in ranking. That gap typically closes with more
+hyperparameter tuning and the full dataset; I left it visible in the
+table rather than hide it.
+
+Top drivers, consistent across models: external bureau scores
+`EXT_SOURCE_1/2/3`, age, employment tenure, bureau active / overdue
+shares.
+
+The accept / review / refuse policy is tuned under a cost function
+`C_FN` vs `C_FP` defined in `credit_risk_scoring/config.py`. Exact
+expected-loss numbers per decision band are in
+`reports/metrics_summary.csv` and `reports/metrics.json`.
 
 ## 10. Limitations
 
@@ -139,8 +152,11 @@ top of `notebook.ipynb`.
 
 ## 11. Summary
 
-> *Built an end-to-end credit risk scoring engine (Home Credit, 300 k+ apps)
-> turning raw bureau data into a calibrated PD, a 300–850 score and an
-> accept / review / refuse policy. Champion: LightGBM with isotonic
-> calibration, SHAP-based explanations, full model card & business
-> decision report.*
+> *End-to-end credit risk scoring pipeline on Home Credit (~307k
+> applications, 5,600 / 1,200 / 1,200 stratified sample). Trained
+> logistic regression, random forest and LightGBM with isotonic
+> calibration; the LR baseline reached AUC 0.72 / Gini 0.45 / KS 0.36
+> on the held-out sample, LightGBM came in slightly lower on ranking
+> but smoother after calibration. The PD is mapped to a 300–850 score
+> and a cost-sensitive accept / review / refuse policy, with SHAP-based
+> local explanations.*

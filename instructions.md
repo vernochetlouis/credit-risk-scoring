@@ -68,7 +68,7 @@ python -m credit_risk_scoring.reporting             # figures + PDF
 | `credit_risk_scoring/` | importable Python pipeline |
 | `notebooks/` | detailed step-by-step notebooks |
 | `models/` | pickled estimators (not versioned) |
-| `reports/` | metrics, model card, executive summary, figures, PDF |
+| `reports/` | metrics, figures, PDF report |
 | `outputs/` | additional exports (not versioned by default) |
 | `app/streamlit_app.py` | optional interactive prototype |
 

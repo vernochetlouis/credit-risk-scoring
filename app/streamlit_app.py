@@ -1,16 +1,9 @@
-"""Streamlit prototype for the Explainable Credit Risk Scoring Engine.
+"""Streamlit prototype for the credit risk scoring pipeline.
 
-Launch with::
-
-    streamlit run app/streamlit_app.py
-
-The app loads the calibrated champion model from ``models/`` and lets the
-user simulate a loan application. It returns:
-
-* the predicted probability of default (PD);
-* a 300-850 credit score and qualitative band;
-* the automatic decision under the configured thresholds;
-* a short SHAP-based explanation in plain language.
+Launch with ``streamlit run app/streamlit_app.py``. The app loads the
+calibrated model from ``models/`` and lets the user simulate a loan
+application — it returns a PD, a 300-850 score, a decision and a short
+SHAP-based explanation.
 """
 
 from __future__ import annotations
@@ -21,7 +14,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-# Make ``src`` importable when launched from the repo root.
+# Make the project root importable when launched from there.
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -31,12 +24,11 @@ from credit_risk_scoring.explain import explanation_to_text, local_explanation  
 
 
 st.set_page_config(
-    page_title="Credit Risk Scoring Engine",
-    page_icon="💳",
+    page_title="Credit risk scoring",
     layout="wide",
 )
 
-st.title("Explainable Credit Risk Scoring Engine")
+st.title("Credit risk scoring")
 st.markdown(
     "This prototype is built on the Home Credit Default Risk schema. "
     "Adjust the applicant profile in the sidebar and the engine returns a "

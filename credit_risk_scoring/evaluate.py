@@ -1,9 +1,4 @@
-"""Evaluation: ranking, classification, probabilistic and business metrics.
-
-The :func:`evaluate_model` helper computes a comprehensive metric dictionary
-that downstream notebooks, the model card and the executive summary all
-consume.
-"""
+"""Evaluation: ranking, classification, probabilistic and business metrics."""
 
 from __future__ import annotations
 
